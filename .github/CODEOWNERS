@@ -1,0 +1,27 @@
+
+# Default repository ownership
+* @bala-saravanan02
+
+# Service ownership
+/services/fraud_detection_ml_service/ @bala-saravanan02
+/services/rag_service/ @bala-saravanan02
+/services/multi_agent_orchestrator_service/ @bala-saravanan02
+/services/core_application_service/ @bala-saravanan02
+/services/risk_intelligence_service/ @bala-saravanan02
+
+# Shared architecture and contracts
+/contracts/ @bala-saravanan02
+/platform/ @bala-saravanan02
+/integrations/ @bala-saravanan02
+
+# Infrastructure and deployment
+/deployment/ @bala-saravanan02
+/.github/ @bala-saravanan02
+
+# Testing, simulation and tooling
+/tests/ @bala-saravanan02
+/simulation/ @bala-saravanan02
+/tools/ @bala-saravanan02
+
+# Project documentation
+/docs/ @bala-saravanan02
