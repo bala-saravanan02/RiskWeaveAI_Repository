@@ -25,4 +25,4 @@
 
 ## Documentation
 - [ ] Documentation updated
-- [ ] Architecture decisions recorded (if applicable)
+- [ ] Architecture decisions recorded (if applicable) 
