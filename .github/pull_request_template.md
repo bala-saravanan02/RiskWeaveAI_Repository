@@ -25,4 +25,10 @@
 
 ## Documentation
 - [ ] Documentation updated
+<<<<<<< HEAD
 - [ ] Architecture decisions recorded (if applicable) 
+=======
+- [ ] Architecture decisions recorded (if applicable)
+
+this is the template for the template
+>>>>>>> 153985d95b65aaf7b135ba5b8bf92c639d7b6788
