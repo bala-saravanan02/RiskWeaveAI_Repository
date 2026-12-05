@@ -1,0 +1,27 @@
+[project]
+name = "multi-agent-orchestrator-service"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "bala-saravanan02", email = "bala02saravanan2005@gmail.com" }
+]
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    { include-group = "test" },
+    { include-group = "lint" },
+    { include-group = "typecheck" },
+]
+test = []
+lint = []
+typecheck = []
+
+[project.scripts]
+multi-agent-orchestrator-service = "multi_agent_orchestrator_service:main"
+
+[build-system]
+requires = ["uv_build>=0.12.2,<0.13.0"]
+build-backend = "uv_build"
