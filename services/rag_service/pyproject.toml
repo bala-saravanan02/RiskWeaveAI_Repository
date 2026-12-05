@@ -9,6 +9,16 @@ authors = [
 requires-python = ">=3.13,<3.14"
 dependencies = []
 
+[dependency-groups]
+dev = [
+    { include-group = "test" },
+    { include-group = "lint" },
+    { include-group = "typecheck" },
+]
+test = []
+lint = []
+typecheck = []
+
 [project.scripts]
 rag-service = "rag_service:main"
 

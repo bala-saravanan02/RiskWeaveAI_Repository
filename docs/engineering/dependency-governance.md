@@ -75,18 +75,46 @@ Uncontrolled automatic dependency upgrades MUST NOT enter protected branches.
 
 ## 8. Security and Vulnerability Management
 
-All service dependencies MUST undergo vulnerability assessment.
+All direct and transitive dependencies MUST undergo vulnerability assessment.
 
-Findings MUST be:
+### 8.1 Scanning Requirements
 
-- Classified according to severity and exploitability.
-- Evaluated for actual service exposure.
-- Prioritized for remediation.
-- Tracked until resolved or formally accepted as a documented risk.
+- Dependency vulnerability scans MUST cover direct and transitive dependencies.
+- Scans MUST run during pull-request validation and on scheduled intervals.
+- Dependency updates MUST trigger vulnerability reassessment.
+- Scan results MUST be retained as CI artifacts or equivalent auditable records.
 
-Critical vulnerabilities MUST receive immediate triage.
+### 8.2 Vulnerability Classification
 
-The security scanning implementation will be selected separately as part of the platform security and CI foundation.
+Findings MUST be assessed using:
+- Severity.
+- Exploitability.
+- Actual service exposure.
+- Availability of security fixes.
+- Potential impact on confidentiality, integrity and availability.
+
+### 8.3 Enforcement Policy
+
+| Severity | Required action |
+|---|---|
+| Critical | Block CI; immediate triage and remediation |
+| High | Remediate before merge or deployment; exceptions require documented risk acceptance |
+| Medium | Prioritized remediation with tracked ownership and deadline |
+| Low | Track and address through routine maintenance |
+
+### 8.4 Remediation
+
+- Prefer patched dependency versions.
+- Review transitive dependency impact before upgrades.
+- Regenerate and validate the affected service lockfile.
+- Execute relevant unit, integration and security tests.
+- Document accepted risks, justification, owner and review date.
+
+### 8.5 Tooling
+
+The vulnerability scanning implementation will be selected separately during CI and security foundation implementation.
+
+Until automated scanning is integrated, this policy is an approved requirement, not an enforced control.
 
 ## 9. Reproducible Installation
 
