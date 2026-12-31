@@ -204,6 +204,8 @@ RiskWeaveAI/
 
 Each service maintains its own dependency and configuration boundaries. Shared contracts and platform capabilities are governed separately to minimise cross-service coupling.
 
+For a runnable end-to-end example, start with the [Fraud Detection ML Service guide](services/fraud_detection_ml_service/README.md). It documents the service structure, dataset placement, CLI commands, generated artifacts, and troubleshooting steps.
+
 ## 6. Security, Governance & Explainability
 
 Security and governance are architectural requirements, not optional additions.
