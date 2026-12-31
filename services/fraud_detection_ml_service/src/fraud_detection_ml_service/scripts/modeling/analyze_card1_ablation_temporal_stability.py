@@ -1,6 +1,8 @@
 
 from __future__ import annotations
 
+from fraud_detection_ml_service.runs import required_execution_id
+
 import csv
 import tempfile
 from pathlib import Path
@@ -17,12 +19,12 @@ from sklearn.metrics import (
 )
 
 
-ROOT = Path("data")
+ROOT = Path(__file__).resolve().parents[4] / "data"
 
-ETL_ID = "edf8e90b-2f02-4f96-ac4d-b94c1e5d7e08"
+ETL_ID = required_execution_id("FRAUD_ETL_EXECUTION_ID")
 
-BASELINE_EVAL_ID = "c5a8524a-31d2-4601-ac1f-9747448072a8"
-ABLATION_EVAL_ID = "38286491-1178-45ec-acfc-8d79e76a8b08"
+BASELINE_EVAL_ID = required_execution_id("FRAUD_BASELINE_EVALUATION_ID")
+ABLATION_EVAL_ID = required_execution_id("FRAUD_ABLATION_EVALUATION_ID")
 
 BASELINE_THRESHOLD = 0.2397342471
 ABLATION_THRESHOLD = 0.2699626615

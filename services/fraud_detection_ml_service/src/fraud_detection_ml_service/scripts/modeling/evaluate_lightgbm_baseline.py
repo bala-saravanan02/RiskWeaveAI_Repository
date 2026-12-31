@@ -1,6 +1,8 @@
 
 from __future__ import annotations
 
+from fraud_detection_ml_service.runs import required_execution_id
+
 import hashlib
 import json
 import logging
@@ -30,11 +32,11 @@ from fraud_detection_ml_service.modeling.training_execution import (
 
 
 ETL_EXECUTION_ID = (
-    "edf8e90b-2f02-4f96-ac4d-b94c1e5d7e08"
+    required_execution_id("FRAUD_ETL_EXECUTION_ID")
 )
 
 TRAINING_EXECUTION_ID = (
-    "50215954-3c82-4250-bda0-11f4916d577d"
+    required_execution_id("FRAUD_TRAINING_EXECUTION_ID")
 )
 
 TRAINING_CUTOFF = 10_437_996

@@ -1,6 +1,8 @@
 
 from __future__ import annotations
 
+from fraud_detection_ml_service.runs import required_execution_id
+
 import csv
 import json
 import math
@@ -27,9 +29,9 @@ class TemporalScoreDriftError(RuntimeError):
     """Raised when temporal score-drift analysis fails."""
 
 
-ETL_EXECUTION_ID = "edf8e90b-2f02-4f96-ac4d-b94c1e5d7e08"
-TRAINING_EXECUTION_ID = "dacd32d8-4370-45f9-9981-394dadc91ede"
-EVALUATION_EXECUTION_ID = "5e6c19b2-913e-4c45-ae04-d07fd04fac36"
+ETL_EXECUTION_ID = required_execution_id("FRAUD_ETL_EXECUTION_ID")
+TRAINING_EXECUTION_ID = required_execution_id("FRAUD_TRAINING_EXECUTION_ID")
+EVALUATION_EXECUTION_ID = required_execution_id("FRAUD_EVALUATION_EXECUTION_ID")
 
 TRAINING_CUTOFF = 10_437_996
 VALIDATION_CUTOFF = 12_192_842

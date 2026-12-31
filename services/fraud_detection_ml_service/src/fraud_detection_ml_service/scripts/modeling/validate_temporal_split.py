@@ -1,6 +1,8 @@
 
 from __future__ import annotations
 
+from fraud_detection_ml_service.runs import required_execution_id
+
 import os
 from pathlib import Path
 
@@ -13,10 +15,7 @@ from fraud_detection_ml_service.modeling import (
 )
 
 
-ETL_EXECUTION_ID = os.environ.get(
-    "FRAUD_ETL_EXECUTION_ID",
-    "edf8e90b-2f02-4f96-ac4d-b94c1e5d7e08",
-)
+ETL_EXECUTION_ID = required_execution_id("FRAUD_ETL_EXECUTION_ID")
 DATASET_ID = "ieee_cis_fraud_detection"
 
 TRAINING_CUTOFF = 10_437_996

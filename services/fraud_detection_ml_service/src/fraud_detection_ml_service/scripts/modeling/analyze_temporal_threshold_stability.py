@@ -1,6 +1,8 @@
 
 from __future__ import annotations
 
+from fraud_detection_ml_service.runs import required_execution_id
+
 import csv
 import json
 import math
@@ -21,18 +23,18 @@ class TemporalStabilityAnalysisError(RuntimeError):
     """Raised when temporal stability analysis fails."""
 
 
-ROOT = Path("data")
+ROOT = Path(__file__).resolve().parents[4] / "data"
 
 ETL_EXECUTION_ID = (
-    "edf8e90b-2f02-4f96-ac4d-b94c1e5d7e08"
+    required_execution_id("FRAUD_ETL_EXECUTION_ID")
 )
 
 TRAINING_EXECUTION_ID = (
-    "dacd32d8-4370-45f9-9981-394dadc91ede"
+    required_execution_id("FRAUD_TRAINING_EXECUTION_ID")
 )
 
 EVALUATION_EXECUTION_ID = (
-    "5e6c19b2-913e-4c45-ae04-d07fd04fac36"
+    required_execution_id("FRAUD_EVALUATION_EXECUTION_ID")
 )
 
 TRAINING_CUTOFF = 10_437_996

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from fraud_detection_ml_service.runs import required_execution_id
+
+from fraud_detection_ml_service.runs import required_execution_id
+
 import json
 import logging
 import time
@@ -31,11 +35,11 @@ from fraud_detection_ml_service.modeling.training_execution import (
 
 
 ETL_EXECUTION_ID = (
-    "edf8e90b-2f02-4f96-ac4d-b94c1e5d7e08"
+    required_execution_id("FRAUD_ETL_EXECUTION_ID")
 )
 
 MATRIX_EXECUTION_ID = (
-    "26f18ce7-9be7-4e84-aa14-8e76e83f4326"
+    required_execution_id("FRAUD_MATRIX_EXECUTION_ID")
 )
 
 BASELINE_FEATURE_COUNT = 431

@@ -1,8 +1,9 @@
 
 from __future__ import annotations
 
+from fraud_detection_ml_service.runs import required_execution_id
+
 import json
-import os
 from pathlib import Path
 
 import numpy as np
@@ -15,10 +16,7 @@ from fraud_detection_ml_service.modeling.feature_contract import (
 def main() -> None:
     project_root = Path(__file__).resolve().parents[4]
 
-    execution_id = os.environ.get(
-        "FRAUD_ETL_EXECUTION_ID",
-        "edf8e90b-2f02-4f96-ac4d-b94c1e5d7e08",
-    )
+    execution_id = required_execution_id("FRAUD_ETL_EXECUTION_ID")
 
     output_directory = (
         project_root
@@ -35,11 +33,18 @@ def main() -> None:
         IEEE_CIS_FEATURE_CONTRACT.categorical_features
     )
 
+    split_report_path = output_directory / "temporal_split_report.json"
+    if not split_report_path.is_file():
+        raise RuntimeError(f"Temporal split report is missing: {split_report_path}")
+    split_report = json.loads(split_report_path.read_text(encoding="utf-8"))
+    if split_report.get("source_etl_execution_id") != execution_id:
+        raise RuntimeError("Feature artifacts do not match the selected ETL run.")
     expected = {
-        "training": 413_378,
-        "validation": 59_054,
-        "holdout": 118_108,
+        name: int(record["row_count"])
+        for name, record in split_report["partitions"].items()
     }
+    if set(expected) != {"training", "validation", "holdout"}:
+        raise RuntimeError("Temporal split report has invalid partitions.")
 
     vocabulary_path = (
         output_directory / "category_vocabularies.json"

@@ -94,6 +94,41 @@ class TemporalFeatureExtractor:
                     vocabularies,
                 )
 
+                split_report_path = (
+                    staging_directory / "temporal_split_report.json"
+                )
+                split_report_payload = {
+                    "dataset_id": split_report.dataset_id,
+                    "source_etl_execution_id": (
+                        split_report.source_etl_execution_id
+                    ),
+                    "training_cutoff_transaction_dt": (
+                        split_report.training_cutoff_transaction_dt
+                    ),
+                    "validation_cutoff_transaction_dt": (
+                        split_report.validation_cutoff_transaction_dt
+                    ),
+                    "partitions": {
+                        "training": {
+                            "row_count": split_report.training.row_count,
+                        },
+                        "validation": {
+                            "row_count": split_report.validation.row_count,
+                        },
+                        "holdout": {
+                            "row_count": split_report.holdout.row_count,
+                        },
+                    },
+                }
+                split_report_path.write_text(
+                    json.dumps(
+                        split_report_payload,
+                        indent=2,
+                        sort_keys=True,
+                    ) + "\n",
+                    encoding="utf-8",
+                )
+
                 training = self._extract_partition(
                     connection=connection,
                     artifacts=artifacts,
