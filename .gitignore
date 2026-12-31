@@ -26,3 +26,11 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+/services/fraud_detection_ml_service/data/.venv*
+
+# RiskWeave AI - generated ML data and local environments
+/services/fraud_detection_ml_service/data/
+/services/fraud_detection_ml_service/.venv/
+/services/fraud_detection_ml_service/.venv-wsl/
+/backups/
