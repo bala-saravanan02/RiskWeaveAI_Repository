@@ -1,0 +1,28 @@
+name: Fraud ML service quick checks
+
+on:
+  push:
+    paths:
+      - "services/fraud_detection_ml_service/**"
+      - ".github/workflows/fraud-ml-service.yml"
+  pull_request:
+    paths:
+      - "services/fraud_detection_ml_service/**"
+      - ".github/workflows/fraud-ml-service.yml"
+
+jobs:
+  quick-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/fraud_detection_ml_service
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --frozen
+      - run: uv run python -m compileall -q src
+      - run: uv run fraud-ml --help
+      - run: uv run fraud-ml status

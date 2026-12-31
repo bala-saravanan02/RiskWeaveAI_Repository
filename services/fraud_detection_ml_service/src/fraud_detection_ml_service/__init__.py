@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from fraud-detection-ml-service!")
+"""Fraud detection data, model training, and inference service."""
