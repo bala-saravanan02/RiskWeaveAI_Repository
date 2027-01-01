@@ -1,303 +1,160 @@
-# RiskWeave AI
+﻿# RiskWeave AI
 
-### Enterprise AI-Powered Banking Fraud Detection & Risk Intelligence Platform
+RiskWeave AI is a banking fraud detection and risk intelligence project. The repository contains one runnable end-to-end example today: a batch fraud machine learning service that takes IEEE-CIS transaction data through ETL, feature preparation, model training, validation, and prediction. Other service folders are engineering scaffolds; the larger real-time, RAG, and multi-agent architecture is planned work, not a deployed banking product.
 
-**RiskWeave AI** is an India-first, enterprise-oriented banking fraud detection and risk intelligence platform designed to identify suspicious financial activity, assess transaction risk, support fraud investigations, and strengthen regulatory decision-making through a combination of classical machine learning, advanced retrieval-augmented generation (RAG), and governed multi-agent intelligence.
+## Start here
 
-The platform is architected to combine low-latency fraud detection with explainable investigation intelligence while maintaining strict boundaries around financial decision authority, security, regulatory compliance, and human oversight.
+If you are reviewing or running this repository for the first time, follow this order:
 
-> **Project status:** Engineering foundation and architecture implementation in progress. Capabilities described in the architecture and roadmap are design objectives unless explicitly marked as implemented.
+1. Read this page for the project scope and repository map.
+2. Read the [Fraud Detection ML Service guide](services/fraud_detection_ml_service/README.md) for setup, dataset placement, CLI commands, and generated outputs.
+3. Follow the code path below from `cli.py` to `pipeline.py`, then into the stage packages.
+4. Run the local dashboard or CLI after providing the dataset files.
 
----
+## Run the fraud ML demo locally
 
-## 1. Vision
+The supported environment is Python **3.13** and [uv](https://docs.astral.sh/uv/). From the repository root:
 
-Build a production-oriented AI platform that brings together:
-
-- Real-time transaction fraud detection.
-- Machine learning-based risk scoring and behavioural intelligence.
-- Governed regulatory and institutional knowledge retrieval.
-- AI-assisted fraud investigation and evidence analysis.
-- Explainable risk decisions and auditability.
-- Human-supervised regulatory and operational workflows.
-
-The objective is not simply to detect suspicious transactions, but to connect transaction-level risk signals with deeper investigative intelligence.
-
-## 2. Architectural Philosophy
-
-RiskWeave AI follows a modular, service-oriented architecture with independently manageable service boundaries and clearly defined ownership.
-
-The system is organised around two primary architectural planes.
-
-### Plane A — Real-Time Decision Plane
-
-Responsible for transaction-time risk evaluation.
-
-Its responsibilities include:
-
-- Transaction ingestion and validation.
-- Customer behavioural context retrieval.
-- Feature extraction and feature management.
-- Machine learning inference.
-- Risk scoring and decision evaluation.
-- Low-latency integration with banking systems.
-
-**Performance objective:** RiskWeave's internal transaction evaluation target is below 50 milliseconds, excluding external banking network delays. This is an engineering target, not a benchmark claim.
-
-### Plane B — Investigation Intelligence Plane
-
-Responsible for deeper analysis, investigation assistance, and knowledge-intensive workflows.
-
-Its responsibilities include:
-
-- Fraud investigation support.
-- Governed hybrid RAG.
-- Regulatory knowledge retrieval.
-- Multi-agent investigation orchestration.
-- Evidence synthesis and explanation.
-- Human-in-the-loop review and approval workflows.
-
-The two planes communicate through governed contracts and controlled integration boundaries.
-
-## 3. Core Engineering Domains
-
-### Classical Machine Learning & Deep Learning
-
-The planned ML lifecycle includes:
-
-- Data ingestion and validation.
-- Feature engineering and behavioural feature construction.
-- Model training and evaluation.
-- Hyperparameter optimisation.
-- Model versioning and reproducibility.
-- Model serving and low-latency inference.
-- Data drift and concept drift monitoring.
-- Model performance and explainability analysis.
-
-### Advanced Governed RAG
-
-The regulatory knowledge architecture is designed around:
-
-- Curated regulatory and institutional knowledge.
-- Semantic document segmentation.
-- Dense vector and sparse lexical retrieval.
-- Hybrid retrieval and result fusion.
-- Query rewriting and decomposition.
-- Metadata-aware retrieval and filtering.
-- Cross-encoder reranking.
-- Citation-grounded answer generation.
-- Automated retrieval and generation evaluation.
-
-The system is designed to preserve regulatory document versions, effective dates, jurisdiction, and lifecycle status.
-
-### Deterministic Multi-Agent Orchestration
-
-The planned orchestration architecture includes:
-
-- Stateful agent execution.
-- Explicit state-machine transitions.
-- Cyclic workflow support with termination controls.
-- Strict tool invocation protocols.
-- Short-term and long-term memory persistence.
-- Schema-enforced structured outputs.
-- Human-in-the-loop interrupts.
-- Execution traceability and failure recovery.
-
-Agents provide investigation intelligence; they do not independently authorise financial actions.
-
-### Production AI Infrastructure & LLMOps
-
-The engineering design incorporates:
-
-- Asynchronous event-driven execution.
-- Distributed rate limiting.
-- Semantic caching.
-- Retry policies with exponential backoff and jitter.
-- Input and output guardrails.
-- Distributed tracing and observability.
-- Fault isolation and recovery.
-- Auditable execution and operational monitoring.
-
-### Algorithmic Engineering
-
-Core algorithms and data structures will be selected based on measurable performance requirements.
-
-Areas of focus include:
-
-- Graph algorithms for workflow dependencies and execution ordering.
-- Approximate nearest-neighbour indexing for vector retrieval.
-- Priority queues and heaps for request scheduling.
-- Prefix trees and LRU caches for efficient lookups.
-- Sliding-window algorithms for rate and token governance.
-
-Time complexity, space complexity, memory overhead, throughput, and latency trade-offs will be documented for critical implementations.
-
-## 4. High-Level Architecture
-
-```text
-                 BANKING ECOSYSTEM
-                        |
-             Banking Integration Layer
-                        |
-          +-------------+-------------+
-          |                           |
-          v                           v
-  PLANE A: REAL-TIME             PLANE B: INVESTIGATION
-  DECISION PLANE                  INTELLIGENCE PLANE
-          |                           |
-  Transaction Processing       Core Application
-          |                           |
-  Behavioural Features         Investigation Workflows
-          |                           |
-  Fraud Detection ML           Governed RAG
-          |                           |
-  Risk Evaluation              Multi-Agent Orchestration
-          |                           |
-  Risk Decision                Evidence & Explanations
-          |                           |
-          +-------------+-------------+
-                        |
-             Governed Contracts
-             Events & Integrations
-                        |
-              Security & Audit
+```powershell
+cd services/fraud_detection_ml_service
+uv sync --frozen
+uv run fraud-ml --help
+uv run fraud-ml status
 ```
 
-This is a conceptual architecture representation. Detailed interfaces, deployment topology, and interaction contracts are maintained in the engineering documentation.
+The IEEE-CIS dataset is not included in this repository. Obtain it through a source you are authorized to use. Put these files in `services/fraud_detection_ml_service/data/raw/ieee_cis/original/`:
 
-## 5. Repository Structure
+```text
+train_transaction.csv
+train_identity.csv
+test_transaction.csv
+test_identity.csv
+sample_submission.csv
+```
+
+Start the local browser interface:
+
+```powershell
+uv run fraud-ml-ui
+```
+
+Open <http://127.0.0.1:8765>, choose the dataset folder, set training rounds and prediction row limit, and start the pipeline. Leave the terminal open while it runs. The dashboard binds to your own computer and writes artifacts under the service's local `data/` directory.
+
+If port `8765` is already in use, start the dashboard with `uv run fraud-ml-ui --port 8766` and open `http://127.0.0.1:8766` instead.
+
+### What to do in the dashboard
+
+1. In **Dataset folder**, enter the directory that contains all five CSV files listed above. You can enter an absolute path or a path relative to `services/fraud_detection_ml_service`. The data is read from that folder; the dashboard does not upload it.
+2. Check the status beneath the form. It should say that all five required CSV files were found. If it reports missing files, correct the folder or filenames before starting.
+3. Leave **Training rounds** at `1000` for the configured run. This is the LightGBM boosting-round limit, not the number of data rows or epochs. A smaller value can make a trial run shorter, but changes the model training run.
+4. Leave **Prediction rows** at `1000` for a smoke sample. Set it to `0` to score every test transaction after training.
+5. Click **Run ETL, model training, and prediction** once. The pipeline validates and joins the inputs, builds temporal features, trains and validates LightGBM, then writes the requested test predictions.
+6. Keep the dashboard terminal open. Follow **Run output** for stage logs. On success, the page shows the predictions CSV path; other generated data and model artifacts are under `services/fraud_detection_ml_service/data/`.
+
+The **What happens** card summarizes the four pipeline stages. A full run can take time and requires free disk space for processed data, matrices, and model artifacts. If the run fails, read the last lines in **Run output** and fix the reported input or resource problem before starting again.
+
+You can run the same workflow without the dashboard:
+
+```powershell
+uv run fraud-ml pipeline
+```
+
+The pipeline performs ETL, feature extraction, training and validation, then scores a 1,000-row test sample. For all test rows, run `uv run fraud-ml predict --limit 0` after training. Each command has `--help` for its options.
+
+### Pipeline flow
+
+```text
+Five IEEE-CIS CSV files
+        |
+        v
+ETL: validate, join, write Parquet, record a run manifest
+        |
+        v
+Features: chronological train / validation / holdout split
+        |
+        v
+Train: fit LightGBM on training rows; evaluate on validation rows
+        |
+        v
+Predict: score a test sample and write a CSV
+```
+
+The holdout is reserved for one final evaluation. Pick a threshold from validation results before running `uv run python -m fraud_detection_ml_service.holdout --threshold <value>`. The command refuses a second evaluation for the same model. Do not tune a threshold against holdout results. See the service guide for the current validation-based threshold rationale.
+
+## What is implemented
+
+The fraud ML service currently includes:
+
+- CSV input checks, transaction and identity joins, Parquet output, and ETL execution records.
+- Dataset profiling and missingness / distribution analysis.
+- Chronological feature splits, categorical vocabulary handling, and model feature contracts.
+- LightGBM training, validation metrics, threshold analysis, checkpoints, and run manifests.
+- Batch inference with feature-order and vocabulary checks.
+- One-time holdout evaluation at a threshold selected from validation.
+- A local dashboard, command-line interface, and focused automated tests.
+
+The broader platform structure describes intended future capabilities. The repository does not yet provide a production real-time decision API, a complete RAG application, deployed multi-agent workflows, hosted dashboard, or a production banking integration. The service folders for those areas are currently scaffolds. No performance, compliance, or production-readiness claim is made here.
+
+## Code tour
+
+| Start here | Responsibility |
+|---|---|
+| `services/fraud_detection_ml_service/src/fraud_detection_ml_service/cli.py` | Parses `fraud-ml` commands and dispatches to the service workflows. |
+| `services/fraud_detection_ml_service/src/fraud_detection_ml_service/ui.py` | Serves the local browser dashboard and starts the existing pipeline. |
+| `services/fraud_detection_ml_service/src/fraud_detection_ml_service/pipeline.py` | Provides workflow functions for ETL, EDA, feature extraction, training, and prediction. |
+| `services/fraud_detection_ml_service/src/fraud_detection_ml_service/config.py` | Resolves the service root and standard local data paths. |
+| `services/fraud_detection_ml_service/src/fraud_detection_ml_service/etl/` | Reads, validates, joins, and writes the source data. |
+| `services/fraud_detection_ml_service/src/fraud_detection_ml_service/eda/` | Profiles successful ETL outputs. |
+| `services/fraud_detection_ml_service/src/fraud_detection_ml_service/modeling/` | Feature construction, temporal splits, LightGBM training, evaluation, and inference. |
+| `services/fraud_detection_ml_service/src/fraud_detection_ml_service/holdout.py` | Performs the single final holdout evaluation. |
+| `services/fraud_detection_ml_service/tests/test_core.py` | Checks temporal vocabulary leakage, holdout metrics, and training / inference contracts. |
+
+A useful reading path is `cli.py` → `pipeline.py` → the stage module. This shows where user input ends and the data / model implementation begins.
+
+## Repository map
 
 ```text
 RiskWeaveAI/
-│
-├── .github/
-│   ├── workflows/
-│   ├── CODEOWNERS
-│   └── pull_request_template.md
-│
-├── contracts/
-│
-├── deployment/
-│
-├── docs/
-│
-├── integrations/
-│
-├── platform/
-│
+├── .github/workflows/             CI checks for the fraud ML service
+├── docs/engineering/              Development, dependency, and container standards
 ├── services/
-│   ├── core_application_service/
-│   ├── fraud_detection_ml_service/
-│   ├── multi_agent_orchestrator_service/
-│   ├── rag_service/
-│   └── risk_intelligence_service/
-│
-├── simulation/
-│
-├── tests/
-│
-├── tools/
-│
-├── README.md
-└── CONTRIBUTING.md
+│   ├── fraud_detection_ml_service/ Runnable batch ML service and its guide
+│   ├── core_application_service/  Application service scaffold
+│   ├── multi_agent_orchestrator_service/ Agent workflow scaffold
+│   ├── rag_service/               Retrieval service scaffold
+│   └── risk_intelligence_service/ Risk intelligence scaffold
+├── CONTRIBUTING.md                Branch, review, and contribution guidance
+└── README.md                      Project overview and reviewer entry point
 ```
 
-Each service maintains its own dependency and configuration boundaries. Shared contracts and platform capabilities are governed separately to minimise cross-service coupling.
+Each service owns its dependencies and lockfile. There is no root Python environment; install and run the fraud ML service from its own directory.
 
-For a runnable end-to-end example, start with the [Fraud Detection ML Service guide](services/fraud_detection_ml_service/README.md). It documents the service structure, dataset placement, CLI commands, generated artifacts, and troubleshooting steps.
+## Data, configuration, and reproducibility
 
-## 6. Security, Governance & Explainability
+- Source data, processed datasets, models, prediction outputs, and temporary files are local and ignored by Git.
+- Do not commit datasets, customer data, model binaries, generated matrices, credentials, or `.env` files.
+- Use `--raw-dir` to point ETL or the full pipeline to another dataset directory.
+- Use `--service-root` or `FRAUD_ML_HOME` to choose a service data root when running from another location.
+- Run IDs and artifact paths are stored in execution manifests; commands discover the newest successful run by default.
+- `pyproject.toml` declares runtime dependencies; `uv.lock` pins the environment used by `uv sync --frozen`.
 
-Security and governance are architectural requirements, not optional additions.
+## Checks
 
-The platform is designed to enforce:
+From `services/fraud_detection_ml_service`:
 
-- Tenant isolation.
-- Authentication and authorisation boundaries.
-- Role-based access control.
-- Least-privilege access.
-- Sensitive data protection.
-- Immutable business and security audit records.
-- Regulatory document lifecycle governance.
-- Human approval for controlled regulatory actions.
-- Traceability of model and agent outputs.
+```powershell
+uv run python -m compileall -q src tests
+uv run fraud-ml --help
+uv run fraud-ml-ui --help
+uv run python -m unittest discover -s tests -v
+```
 
-AI-generated outputs are treated as decision-support evidence rather than autonomous financial authority.
+GitHub Actions runs these service checks when relevant service files change. The tests do not need the IEEE-CIS dataset. Running the full ETL and model pipeline does.
 
-## 7. Engineering Standards
+## Contributing
 
-RiskWeave AI follows these engineering principles:
+Use the branch and pull request workflow in [CONTRIBUTING.md](CONTRIBUTING.md). Keep changes within the owning service, update its guide when commands or configuration change, and describe which checks you ran. Treat architecture items as planned until there is code and validation evidence for them.
 
-1. Modular architecture with explicit service ownership.
-2. Contract-first integration and schema governance.
-3. Independently manageable service dependencies.
-4. Strong typing and defensive input validation.
-5. Reproducible ML experiments and evaluations.
-6. Quantitative RAG and agent evaluation.
-7. Automated testing and CI enforcement.
-8. Observability across service boundaries.
-9. Documented architectural decisions and trade-offs.
-10. Complexity-aware algorithm selection.
+## Engineering direction
 
-## 8. Development Workflow
-
-The repository uses a controlled Git branching strategy.
-
-| Branch | Purpose |
-|---|---|
-| `main` | Stable and validated project baseline |
-| `development` | Integration branch |
-| `feature/*` | Feature implementation |
-| `docs/*` | Documentation changes |
-| `fix/*` | Defect corrections |
-
-Development changes are submitted through Pull Requests rather than pushed directly to protected branches.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and development procedures.
-
-## 9. Development Roadmap
-
-The project is being developed through governed engineering modules.
-
-| Module | Scope | Status |
-|---|---|---|
-| 01 | Risk Domain & Business Requirements | Completed |
-| 02 | Enterprise Architecture & Technical Design | Architecture review checkpoint |
-| 03 | Engineering Foundation & Platform Infrastructure | In progress |
-| 04 | Fraud Detection ML System | Planned |
-| 05 | Advanced Governed RAG | Planned |
-| 06 | Multi-Agent Investigation Intelligence | Planned |
-| 07 | Core Application & Workflow Integration | Planned |
-| 08 | Enterprise Integration & System Hardening | Planned |
-
-Implementation sequencing and dependencies are maintained in the project engineering documentation.
-
-## 10. Performance & Reliability Objectives
-
-The architecture will be validated against measurable engineering objectives, including:
-
-- Sub-50-millisecond internal real-time risk evaluation target.
-- Reproducible model training and evaluation.
-- Retrieval quality and grounded-answer evaluation.
-- Fault-tolerant asynchronous processing.
-- Controlled retry and idempotency behaviour.
-- Tenant isolation and security validation.
-- End-to-end distributed observability.
-
-Performance claims will only be published after reproducible benchmarking under documented workloads.
-
-## 11. Technology Stack
-
-Technology and infrastructure choices will be made through explicit architecture decisions (ADRs).
-
-The architecture remains implementation-agnostic until the relevant engineering decisions are evaluated and approved.
-
-## 12. Project Objective
-
-RiskWeave AI is being engineered as a comprehensive demonstration of senior-level AI engineering capabilities, covering the complete lifecycle from data engineering and classical ML to advanced RAG, deterministic agent orchestration, distributed systems, security, and production operations.
-
-The emphasis is on building a cohesive, testable, measurable, and defensible enterprise system rather than isolated AI demonstrations.
-
----
-
-**RiskWeave AI — From Transaction Risk Detection to Governed Investigation Intelligence.**
+The longer-term design is a modular platform spanning transaction risk scoring and investigation intelligence. Current engineering standards and container guidance are in [`docs/engineering/`](docs/engineering/). Those documents describe direction and standards; they do not imply that each planned platform capability is implemented.
