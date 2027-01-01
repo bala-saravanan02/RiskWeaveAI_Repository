@@ -27,6 +27,7 @@ typecheck = []
 
 [project.scripts]
 fraud-ml = "fraud_detection_ml_service.cli:main"
+fraud-ml-ui = "fraud_detection_ml_service.ui:main"
 
 [build-system]
 requires = ["uv_build>=0.12.2,<0.13.0"]
