@@ -34,3 +34,4 @@ Thumbs.db
 /services/fraud_detection_ml_service/.venv/
 /services/fraud_detection_ml_service/.venv-wsl/
 /backups/
+/services/fraud_detection_ml_service/.test-tmp/
