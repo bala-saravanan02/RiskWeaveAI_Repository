@@ -185,3 +185,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (FileNotFoundError, ValueError, RuntimeError, RunDiscoveryError) as exc:
         parser.exit(2, f"error: {exc}\n")
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

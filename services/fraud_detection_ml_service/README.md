@@ -45,6 +45,18 @@ sample_submission.csv
 
 You can use a different directory with `--raw-dir` when running ETL.
 
+## Open the local dashboard
+
+After `uv sync --frozen`, start the browser UI from this service directory:
+
+```powershell
+uv run fraud-ml-ui
+```
+
+Open `http://127.0.0.1:8765`. Enter the folder containing the five CSV files, choose the training rounds and prediction row limit, then start the pipeline. The dashboard shows input readiness and streams the pipeline log; artifacts are written using the same service code and local `data/` layout as the CLI.
+
+The dashboard listens on your own computer only. That is the recommended way to demo this project because the data is not distributed with the code and may be large or sensitive. It uses only the Python standard library and adds no UI dependencies. To stop it, press `Ctrl+C` in the terminal where it is running.
+
 ## Run the pipeline
 
 Run each stage in order. The service discovers the newest successful ETL run and newest completed model by default. You do not need to copy execution IDs into source code.
@@ -65,6 +77,14 @@ uv run fraud-ml pipeline
 
 The pipeline command accepts the corresponding input, memory, thread, boosting-round, split-cutoff, and prediction-limit options. It stops at the first failed stage and prints each generated execution ID as it progresses.
 
+Holdout evaluation is a separate final step after training. Select the threshold from validation results first, then invoke it once for the chosen model:
+
+```powershell
+uv run python -m fraud_detection_ml_service.holdout --threshold 0.5011055046
+```
+
+For the current local model run, I selected `0.5011055046` from the validation threshold curve. It is the highest-recall point with at least 90% precision: 874 true positives, 97 false positives, and 42.4% recall on 59,054 validation rows. The 90% precision floor is an explicit project assumption because no review-team capacity target was provided; it implies about 97 false alarms per validation-sized batch, so confirm the expected batch volume and team capacity before operational use. The holdout command records an exclusive start marker and refuses a second evaluation for the same model. Do not tune the threshold using holdout results.
+
 `predict` defaults to a 1,000-row smoke run. Score every test row with:
 
 ```powershell
@@ -84,6 +104,7 @@ Each stage accepts `--help`. Use `--etl-id` or `--model-id` only when you want a
 | `features` | Validates a chronological 70/10/20 split and builds numeric/categorical arrays and vocabularies | `data/processed/ieee_cis/model_features/<etl-id>/temporal_70_10_20/` |
 | `train` | Builds LightGBM matrices, trains on training data, evaluates on validation data, and reserves holdout data | `data/models/ieee_cis/lightgbm_baseline_temporal_70_10_20/<model-id>/` |
 | `predict` | Loads a completed model and scores test rows in batches | `data/predictions/ieee_cis/<model-id>_test_scores.csv` |
+| `holdout` module | Evaluates a model once at a threshold selected from validation | `<model-id>/metrics/holdout_metrics.json` |
 
 The default temporal cutoffs are IEEE-CIS-specific and can be changed with `features --training-cutoff` and `features --validation-cutoff`. The split row counts are calculated from the manifest, not assumed in code.
 
@@ -92,6 +113,7 @@ The default temporal cutoffs are IEEE-CIS-specific and can be changed with `feat
 ```text
 src/fraud_detection_ml_service/
 ├── cli.py                 User-facing commands and argument parsing
+├── ui.py                  Local browser dashboard for the full pipeline
 ├── config.py              Service-root and local data paths
 ├── runs.py                Successful-run discovery and ID validation
 ├── pipeline.py            Stage orchestration and artifact hand-off
